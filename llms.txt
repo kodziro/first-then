@@ -1,6 +1,6 @@
 # First Then Board (first-then.app)
 
-> First Then Board is a free First-Then board that runs in the web browser. It shows two picture cards, "First" a task and "Then" something the child wants, and is made for parents, teachers and therapists who support children with autism, ADHD, speech and language needs, and toddlers. There is no account, and all boards and photos stay on the user's device.
+> First Then Board is a free First-Then board that runs in the web browser. It shows two picture cards: "First" (a task) and "Then" (something the child wants). It is made for parents, teachers and therapists who support children with autism, children with speech and language needs, and toddlers. There is no account, and all boards and photos stay on the user's device.
 
 Made by: Natalia Jakubczyk-Gajewska (Apps for Parents). Contact: appsforparents@gmail.com
 Website: https://first-then.app/
@@ -11,7 +11,7 @@ Price: the simple board is free. Extras are locked and can be unlocked free for 
 
 - A First-Then board shows two pictures side by side: First a task, Then something the child wants. Example: "First shoes, then park."
 - It makes the day predictable and gives a child a clear reason to start a hard task. It is often the first step before a full visual schedule.
-- Used by parents, teachers and therapists for autism, ADHD, speech therapy and with toddlers.
+- Made for parents, teachers and therapists: for children with autism, speech therapy, the classroom and toddlers.
 - It opens in the browser on a phone, a tablet or a computer. Nothing to download, no sign-up.
 
 ## Key features
@@ -55,7 +55,7 @@ Price: the simple board is free. Extras are locked and can be unlocked free for 
 
 ## Pages
 
-- [First Then Board](https://first-then.app/): the board itself, why First-Then works, how to make and use a First-Then board, example pairs, how to print it, tips for autism, ADHD and toddlers, and an FAQ.
+- [First Then Board](https://first-then.app/): the board itself, the free and extra features, how it works in three steps, what you can put on the board, a comparison with homemade paper cards, paid apps, and just saying it out loud, an FAQ, and links to the guides.
 - [Free printable First-Then board (PDF)](https://first-then.app/printable/): six free PDF files to download (blank First-Then board, blank First-Then-Next board, First / Then / Next label cards; A4 and US Letter each), how to use a blank chart, how to make it last, printer settings.
 - [First-Then-Next board](https://first-then.app/first-then-next/): what the 3-card board is, when a child is ready for the third card, what to put on the Next card, how to move from two cards to three, examples.
 - [First-Then board for autism](https://first-then.app/autism/): why it helps, how to start, real photos or icons, common mistakes, what to do when a child refuses, how to fade the board out, home and school.

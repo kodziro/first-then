@@ -1,12 +1,12 @@
 /* First Then Board — outbound click signal for the guide pages
    (printable/, first-then-next/, autism/, toddlers/, first-then-vs-visual-schedule/, and since v1.6.1
-   first-then-chart/, classroom/, speech-therapy/).
+   first-then-chart/, classroom/, speech-therapy/, and since v1.7.0 now-and-next-board/).
    Same TelemetryDeck code and the same ANALYTICS_KEYS allow-list as index.html; keep both in sync.
    Signals (fixed values only):
    - "appstore-click" {target, position}: a link with data-out is tapped.
-   - "printable-download" {file, paper}: a PDF download button on /printable/ is tapped.
+   - "printable-download" {file, paper}: a PDF download button (/printable/, /now-and-next-board/) is tapped.
    - "guide-to-board" {position, target}: a button that opens the board is tapped
-     (position = the folder name of the guide page, target = board | board-3).
+     (position = the folder name of the guide page, target = board | board-3 | board-now | board-pair).
    Every signal also carries os (device group), v (site version) and unlocked (yes|no: extras unlocked today,
    read from the board's localStorage date "ft-tried"). Known bots send nothing.
    Cookieless: clientUser is a random value per page load, never stored. This file saves nothing in the browser.
@@ -104,7 +104,7 @@ const ANALYTICS_KEYS = {           // only these keys, only these values (same l
   boards:     /^(1|2-5|6\+)$/,       // rough count
   photos:     /^(0|1-5|6\+)$/,       // rough count
   action:     /^(shown|closed|new|open)$/,
-  file:       /^(blank-2|blank-3|labels)$/,
+  file:       /^(blank-2|blank-3|labels|now-2)$/,
   paper:      /^(a4|letter)$/,
   // v1.6.0 "free for today" funnel (same signal names as token-board.app)
   item:       /^(photo|icon|mode3|board|template|print|card)$/,   // which locked extra
@@ -128,8 +128,9 @@ function track(signal, params = {}) {
 
 // Which PDF: "/printables/first-then-next-blank-a4.pdf" -> { file: "blank-3", paper: "a4" }.
 function pdfParams(href) {
-  const m = /^\/printables\/first-then-(blank|next-blank|labels)-(a4|letter)\.pdf$/.exec(href);
-  return m ? { file: m[1] === "blank" ? "blank-2" : m[1] === "next-blank" ? "blank-3" : "labels", paper: m[2] } : null;
+  const m = /^\/printables\/(first-then-blank|first-then-next-blank|first-then-labels|now-next-blank)-(a4|letter)\.pdf$/.exec(href);
+  const file = { "first-then-blank": "blank-2", "first-then-next-blank": "blank-3", "first-then-labels": "labels", "now-next-blank": "now-2" };
+  return m ? { file: file[m[1]], paper: m[2] } : null;
 }
 document.addEventListener("click", e => {
   const a = e.target.closest && e.target.closest("a");
@@ -140,8 +141,8 @@ document.addEventListener("click", e => {
   const pdf = pdfParams(href);
   if (pdf) { track("printable-download", pdf); return; }
   // the big buttons that open the board (not the logo, the breadcrumb or the footer link)
-  if (a.classList && a.classList.contains("btn") && (href === "/" || href === "/#mode=3")) {
-    track("guide-to-board", { position: tdPage(), target: href === "/" ? "board" : "board-3" });
-  }
+  const to = href === "/" ? "board" : /^\/#(words=first&)?mode=3$/.test(href) ? "board-3" : href === "/#words=now" ? "board-now"
+    : /^\/#(words=(now|first)&)?pair=/.test(href) ? "board-pair" : "";
+  if (to && a.classList && a.classList.contains("btn")) track("guide-to-board", { position: tdPage(), target: to });
 });
 })();

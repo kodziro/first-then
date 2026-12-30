@@ -16,7 +16,7 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="First Then Board: a First card “Shoes on” and a Then card “Park”.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="version" content="1.6.2">
+<meta name="version" content="1.7.0">
 <meta name="theme-color" content="#F6F3EC">
 <meta name="color-scheme" content="light">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -130,7 +130,7 @@
           "name": "Can I print a First-Then board? Is there a free printable PDF?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Yes. Open the ⋯ menu → Print and choose \"Blank template\": it prints empty First and Then cards that you fill in by hand. There are also 6 free PDFs, in A4 and US Letter, with no sign-up, on the printable page. Printing your own board with its pictures is an extra."
+            "text": "Yes. Open the ⋯ menu → Print and choose \"Blank template\": it prints empty First and Then cards that you fill in by hand. There are also 8 free PDFs, in A4 and US Letter, with no sign-up, on the printable page. Printing your own board with its pictures is an extra."
           }
         },
         {
@@ -874,6 +874,7 @@ body.ft-open .lki{display:none}
 /* ===== guides: two columns of white rows, the whole row is the link ===== */
 .lp .guides { max-width: 920px; margin: 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; }
 .lp .guides a { display: block; background: var(--surface); border-radius: var(--r-md); box-shadow: var(--shadow); padding: 14px 18px; text-decoration: none; color: var(--ink); }
+.lp .guides a:last-child:nth-child(odd) { grid-column: 1 / -1; }   /* an odd last guide fills its row */
 .lp .guides h3 { font-size: 17px; line-height: 1.3; color: var(--link); }
 .lp .guides p { font-size: 15px; color: var(--muted); margin-top: 2px; }
 .lp .guides a:hover h3 { text-decoration: underline; }
@@ -942,7 +943,8 @@ body.ft-open .lki{display:none}
     try {
       var h = null;
       try { h = JSON.parse(localStorage.getItem("ft-layout")); } catch (e) {}
-      var m3 = location.hash === "#mode=3" || (h && h.m === 3);
+      var hash = location.hash.slice(1).split("&");
+      var m3 = hash.indexOf("mode=3") >= 0 || (h && h.m === 3);
       // no hint = first visit = one board since v1.6.0, so no board chip (keeps the first paint without a jump)
       if (!h || !h.c) document.getElementById("boardChip").hidden = true;
       var st = document.getElementById("stage");
@@ -952,6 +954,7 @@ body.ft-open .lki{display:none}
       } else if (m3) {
         st.insertAdjacentHTML("beforeend", '<div class="arrow" aria-hidden="true">→</div><div class="slot"><div class="card next is-waiting"><span class="tag">Next</span><span class="pic"></span><span class="word"></span><span class="tick" aria-hidden="true">✓</span></div></div>');
       }
+      if (hash.indexOf("words=now") >= 0 || (h && h.w && !(h.w === 2 && hash.indexOf("words=first") >= 0))) st.querySelectorAll(".tag").forEach(function (t, i) { t.textContent = ["Now", "Next", "Then"][i]; });
     } catch (e) {}
   })();
   </script>
@@ -1091,7 +1094,7 @@ body.ft-open .lki{display:none}
         <ul class="feats"><li>Blank print template</li><li>Printable PDFs</li><li>Print with pictures <small>(extra)</small></li></ul>
         <p class="sub">Print empty First and Then cards and fill them in by hand.</p>
         <ul class="points">
-          <li>6 free PDFs, no sign-up: blank First-Then board, blank First-Then-Next board and label cards, in A4 and US Letter, black and white.</li><li>Print with pictures (extra): "This pair" or "All pairs", with your icons and photos, one pair on each page.</li>
+          <li>8 free PDFs, no sign-up: blank First-Then board, First-Then-Next board, Now and Next board and label cards, in A4 and US Letter, black and white.</li><li>Print with pictures (extra): "This pair" or "All pairs", with your icons and photos, one pair on each page.</li>
         </ul>
         <p class="more"><a href="printable/" class="btn-2">Free printable First-Then board (PDF)</a></p>
       </div>
@@ -1148,7 +1151,7 @@ body.ft-open .lki{display:none}
     <div class="faq-list">
       <details open><summary><h3>Is the First-Then board really free, or will it ask for money?</h3></summary><p class="ans">Yes, it is free. The board with two cards has no time limit, and it needs no account, no email and no card. Some extras are locked: your own photos, more icons, a third card, more boards and printing with pictures. One tap opens all of them for today, at no cost. Nothing is charged on this site.</p></details>
       <details><summary><h3>Can I use a First-Then board online, without an app? (iPhone, iPad, computer)</h3></summary><p class="ans">Yes. It runs in your browser on phone, tablet or computer, with nothing to install. You can add it to your Home Screen and open it like an app. On iPhone, full screen works when you open the board from the Home Screen icon; on iPad it works in Safari.</p></details>
-      <details><summary><h3>Can I print a First-Then board? Is there a free printable PDF?</h3></summary><p class="ans">Yes. Open the ⋯ menu → Print and choose "Blank template": it prints empty First and Then cards that you fill in by hand. There are also 6 free PDFs, in A4 and US Letter, with no sign-up, on the <a href="printable/">printable page</a>. Printing your own board with its pictures is an extra.</p></details>
+      <details><summary><h3>Can I print a First-Then board? Is there a free printable PDF?</h3></summary><p class="ans">Yes. Open the ⋯ menu → Print and choose "Blank template": it prints empty First and Then cards that you fill in by hand. There are also 8 free PDFs, in A4 and US Letter, with no sign-up, on the <a href="printable/">printable page</a>. Printing your own board with its pictures is an extra.</p></details>
       <details><summary><h3>Can I use my own photos?</h3></summary><p class="ans">Yes. Take a photo or pick one from your device and crop it square; it is saved in My photos to reuse on any card. Own photos are an extra, and one tap opens all extras free for today. Without it, you have 20 icons and your own words.</p></details>
       <details><summary><h3>Where are my photos and card words stored? Is it private?</h3></summary><p class="ans">Only on this device, in your browser's storage. Card words, board names and photos are never uploaded and never sent to analytics. There are no cookies, no ads and no accounts. We count anonymous events, like how often Print is used, to improve the board.</p></details>
       <details><summary><h3>Will my boards get lost? Does it work offline?</h3></summary><p class="ans">It works offline after the first visit. Boards can get lost, because they live only in this browser: clearing browser data deletes them, and Safari may delete site data after some days without a visit. To stay safe, add the board to your Home Screen and export a backup now and then (⋯ menu → Backup).</p></details>
@@ -1168,8 +1171,9 @@ body.ft-open .lki{display:none}
   <div class="wrap">
     <div class="head"><h2>Guides</h2></div>
     <div class="guides">
-      <a href="printable/"><h3>Free printable First-Then board (PDF)</h3><p>Blank templates and label cards, A4 and US Letter.</p></a>
+      <a href="printable/"><h3>Free printable First-Then board (PDF)</h3><p>Blank boards (also Now and Next) and label cards, A4 and US Letter.</p></a>
       <a href="first-then-chart/"><h3>First-Then chart, schedule or board?</h3><p>The names, what the tool looks like, and examples.</p></a>
+      <a href="now-and-next-board/"><h3>Now and Next board</h3><p>The same two cards with the words “Now” and “Next”: online and as a free PDF.</p></a>
       <a href="first-then-next/"><h3>First-Then-Next board</h3><p>The board with a third card: what it is and when a child is ready.</p></a>
       <a href="autism/"><h3>First-Then board for autism</h3><p>How to start, photos or icons, and how to fade it out.</p></a>
       <a href="toddlers/"><h3>First-Then board for toddlers</h3><p>Tiny tasks, tiny rewards, potty training and tantrums.</p></a>
@@ -1200,7 +1204,7 @@ body.ft-open .lki{display:none}
     <p>Icons are your device's emoji.</p>
     <p class="makers">From the makers of Visual Timer for Kids (4.5 stars from 1,500+ US ratings) and Visual Schedule (4.4 stars from 850+ US ratings), App Store, 2026-11-27.</p>
     <p class="links"><a href="#pricing">Pricing</a> <a href="privacy.html">Privacy</a> <a href="https://visual-schedule.app" data-out="visual-schedule" data-pos="footer">Visual Schedule</a> <a href="https://token-board.app" data-out="token-board" data-pos="footer">Token Board</a> <a href="https://kidstimer.app" data-out="kidstimer" data-pos="footer">Visual Timer for Kids</a></p>
-    <p>v1.6.2</p>
+    <p>v1.7.0</p>
   </div>
 </footer>
 </div>
@@ -1224,13 +1228,14 @@ body.ft-open .lki{display:none}
   <div class="dlg-head"><h2>Menu</h2><button class="btn iconbtn" data-close aria-label="Close">✕</button></div>
   <div class="dlg-body">
     <div class="mlist">
-      <button class="mrow" id="mMode" role="switch" aria-checked="false"><span class="e">3️⃣</span><span>3 cards<small>First · Then · Next</small></span><span class="lki" aria-hidden="true">🔒</span><span class="sw"></span></button>
+      <button class="mrow" id="mMode" role="switch" aria-checked="false"><span class="e">3️⃣</span><span>3 cards<small id="mModeSub">First · Then · Next</small></span><span class="lki" aria-hidden="true">🔒</span><span class="sw"></span></button>
       <button class="mrow" id="mBig" role="switch" aria-checked="false"><span class="e">🔠</span><span>Big text</span><span class="sw"></span></button>
       <button class="mrow" id="mBoards"><span class="e">🗂️</span><span>Boards<small id="mBoardsSub"></small></span><span class="chev">›</span></button>
       <button class="mrow" id="mPairs"><span class="e">🃏</span><span>All pairs<small id="mPairsSub"></small></span><span class="chev">›</span></button>
       <button class="mrow" id="mPrint"><span class="e">🖨️</span><span>Print</span><span class="chev">›</span></button>
       <button class="mrow" id="mBackup"><span class="e">💾</span><span>Backup<small>Your boards live only on this device</small></span><span class="dot" id="mBackupDot" hidden></span><span class="chev">›</span></button>
       <button class="mrow" id="mPricing"><span class="e">🏷️</span><span>Pricing<small>The board is free</small></span><span class="chev">›</span></button>
+      <button class="mrow" id="mWords" role="switch" aria-checked="false"><span class="e">💬</span><span>Say “Now” and “Next”<small>Instead of “First” and “Then”</small></span><span class="sw"></span></button>
     </div>
   </div>
 </dialog>
@@ -1460,7 +1465,7 @@ const ANALYTICS_KEYS = {           // only these keys, only these values
   boards:     /^(1|2-5|6\+)$/,       // rough count
   photos:     /^(0|1-5|6\+)$/,       // rough count
   action:     /^(shown|closed|new|open)$/,
-  file:       /^(blank-2|blank-3|labels)$/,
+  file:       /^(blank-2|blank-3|labels|now-2)$/,
   paper:      /^(a4|letter)$/,
   // v1.6.0 "free for today" funnel (same signal names as token-board.app)
   item:       /^(photo|icon|mode3|board|template|print|card)$/,   // which locked extra
@@ -1662,7 +1667,7 @@ const S = {
   boards: [],
   activeId: null,
   photos: new Map(),     // id -> {id, type, data(ArrayBuffer), created, url}
-  settings: { bigText: false, a2hsDismissed: false, installDismissed: false, lastBackup: null, persisted: null, persistAsked: false, coachDone: false },
+  settings: { bigText: false, a2hsDismissed: false, installDismissed: false, lastBackup: null, persisted: null, persistAsked: false, coachDone: false, nowNext: false },
 };
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
 const emptyCard = () => ({ type: "empty", icon: "", photoId: "", label: "" });
@@ -1747,7 +1752,8 @@ let toastT;
 function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 2600); }
 const reduceMotion = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const ROLES = ["first", "then", "next"];
-const ROLE_LABEL = ["First", "Then", "Next"];
+// The names on the cards. "Now / Next" (menu, or the #words=now link) changes the words only, for all boards.
+const roleLabels = () => S.settings.nowNext ? ["Now", "Next", "Then"] : ["First", "Then", "Next"];
 function fmtDate(ts) { return ts ? new Date(ts).toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" }) : "never"; }
 function fmtMB(bytes) { return (bytes / 1048576).toFixed(bytes > 10485760 ? 0 : 1) + " MB"; }
 
@@ -1802,7 +1808,7 @@ function renderBoardChip() {
 /* Layout hint for the placeholder board on the next page load (read by the inline script after <main>).
    Only layout numbers, never words; stays on this device. */
 function saveLayoutHint(b) {
-  const h = JSON.stringify({ m: b.mode, c: S.boards.length > 1 ? 1 : 0, d: b.current >= b.pairs.length ? 1 : 0 });
+  const h = JSON.stringify({ m: b.mode, c: S.boards.length > 1 ? 1 : 0, d: b.current >= b.pairs.length ? 1 : 0, w: !S.settings.nowNext ? 0 : S.settings.nowNextBy === "link" ? 2 : 1 });
   try { if (localStorage.getItem("ft-layout") !== h) localStorage.setItem("ft-layout", h); } catch (e) {}
 }
 
@@ -1834,7 +1840,7 @@ function renderStage() {
     card.classList.add(i < p.step ? "is-done" : i === p.step ? "is-active" : "is-waiting");
     if (empty) card.classList.add("is-empty");
     if (c.type === "text" || (c.type === "photo" && !S.photos.has(c.photoId))) card.classList.add("is-text");
-    card.appendChild(el("span", "tag", ROLE_LABEL[i]));
+    card.appendChild(el("span", "tag", roleLabels()[i]));
     const pic = el("span", "pic");
     const pn = picNode(c);
     if (pn) pic.appendChild(pn); else pic.appendChild(el("span", "plus", "+"));
@@ -1843,11 +1849,11 @@ function renderStage() {
     card.appendChild(el("span", "word", showWord ? (c.label || "") : ""));
     const tick = el("span", "tick", "✓"); tick.setAttribute("aria-hidden", "true");
     card.appendChild(tick);
-    card.setAttribute("aria-label", `${ROLE_LABEL[i]}: ${c.label || "empty"}${i < p.step ? ", done" : ""}`);
+    card.setAttribute("aria-label", `${roleLabels()[i]}: ${c.label || "empty"}${i < p.step ? ", done" : ""}`);
     card.addEventListener("click", () => onCardTap(i, card));
     slot.appendChild(card);
     if (!empty) {
-      const eb = el("button", "editbtn", "✏️"); eb.setAttribute("aria-label", `Change ${ROLE_LABEL[i]} card`);
+      const eb = el("button", "editbtn", "✏️"); eb.setAttribute("aria-label", `Change ${roleLabels()[i]} card`);
       eb.addEventListener("click", (e) => { e.stopPropagation(); openCardEditor(b.current, i); });
       slot.appendChild(eb);
     }
@@ -1857,7 +1863,7 @@ function renderStage() {
   const more = b.current < b.pairs.length - 1;
   const single = b.pairs.length === 1;
   if (single ? p.step >= b.mode : p.step >= b.mode - 1) {
-    const nx = el("button", "btn nextbtn", more ? "Next ▶" : single ? "↺ Again" : "Done 🎉");
+    const nx = el("button", "btn nextbtn", more ? (S.settings.nowNext ? "Next pair ▶" : "Next ▶") : single ? "↺ Again" : "Done 🎉");
     nx.onclick = single ? restartBoard : nextPair;
     actions.appendChild(nx);
   }
@@ -1981,7 +1987,7 @@ function renderPairNav() {
   nav.appendChild(add);
 }
 
-function miniCard(c, role, onClick) {
+function miniCard(c, role, name, onClick) {
   const m = el("button", "mini " + role);
   const mp = el("span", "mp");
   if (c.type === "photo" && S.photos.has(c.photoId)) { const i = el("img"); i.src = photoURL(c.photoId); i.alt = ""; mp.appendChild(i); }
@@ -1990,7 +1996,7 @@ function miniCard(c, role, onClick) {
   else mp.textContent = "＋";
   m.appendChild(mp);
   m.appendChild(el("span", "mw", c.label || ""));
-  m.setAttribute("aria-label", `Change ${role} card: ${c.label || "empty"}`);
+  m.setAttribute("aria-label", `Change ${name} card: ${c.label || "empty"}`);
   m.onclick = onClick;
   return m;
 }
@@ -2003,7 +2009,7 @@ function renderQueue() {
     const cards = el("div", "qcards");
     for (let i = 0; i < b.mode; i++) {
       if (i) cards.appendChild(el("span", "qarrow", "→"));
-      cards.appendChild(miniCard(p.cards[i], ROLES[i], () => openCardEditor(idx, i)));
+      cards.appendChild(miniCard(p.cards[i], ROLES[i], roleLabels()[i], () => openCardEditor(idx, i)));
     }
     li.appendChild(cards);
     const acts = el("div", "qactions");
@@ -2043,6 +2049,8 @@ function openMenu() {
   const b = board();
   $("#mMode").setAttribute("aria-checked", b.mode === 3);
   $("#mBig").setAttribute("aria-checked", !!S.settings.bigText);
+  $("#mModeSub").textContent = roleLabels().join(" · ");
+  $("#mWords").setAttribute("aria-checked", !!S.settings.nowNext);
   $("#mBoardsSub").textContent = b.name;
   $("#mPairsSub").textContent = b.pairs.length === 1 ? "1 pair" : `${b.pairs.length} pairs`;
   $("#mBackupDot").hidden = !backupDue();
@@ -2087,7 +2095,7 @@ function openCardEditor(pairIdx, cardIdx) {
   CE.start = JSON.stringify(CE.draft);
   CE.group = "All";
   $("#ceWord").value = CE.draft.label || "";
-  $("#ceWord").placeholder = ROLE_LABEL[cardIdx] + " – word";
+  $("#ceWord").placeholder = roleLabels()[cardIdx] + " – word";
   $("#iconSearch").value = "";
   renderChips(); renderCEGrid(); renderPreview();
   $("#cardDlg").showModal();
@@ -2443,7 +2451,7 @@ async function doPrint(scope) {
     for (let k = 0; k < b.mode; k++) {
       if (k) row.appendChild(el("div", "parrow", "→"));
       const card = el("div", "pcard");
-      card.appendChild(el("div", "ptag", ROLE_LABEL[k]));
+      card.appendChild(el("div", "ptag", roleLabels()[k]));
       card.appendChild(el("div", "ppic"));
       card.appendChild(el("div", "pline"));
       row.appendChild(card);
@@ -2466,7 +2474,7 @@ async function doPrint(scope) {
       if (k) row.appendChild(el("div", "parrow", "→"));
       const c = p.cards[k];
       const card = el("div", "pcard");
-      card.appendChild(el("div", "ptag", ROLE_LABEL[k]));
+      card.appendChild(el("div", "ptag", roleLabels()[k]));
       const pic = el("div", "ppic");
       if (c.type === "photo" && S.photos.has(c.photoId)) { const im = el("img"); im.src = photoURL(c.photoId); imgs.push(im); pic.appendChild(im); }
       else if (c.type === "icon") pic.appendChild(el("span", "pe", c.icon));
@@ -2588,26 +2596,52 @@ function setupPWA() {
 }
 
 /* =====================================================================
-   EXAMPLES (content section)
+   LINKS FROM THE GUIDE PAGES — /#mode=3, /#words=now|first, /#pair=<id>, joined with "&"
+   Only the hash is read, never a query string. Fixed ids only: no text from the address reaches the board.
+   All icons are in FREE_ICONS, so an example never needs an unlock. The third card shows only on a 3-card board.
    ===================================================================== */
-function renderExamples() {
-  // the pairs are static HTML in #exampleList; here we only add the button
-  document.querySelectorAll("#exampleList .ex").forEach(card => {
-    const [a, b] = [...card.querySelectorAll(".pc")].map(p => [p.dataset.e, p.dataset.w]);
-    const add = el("button", "btn", "＋ Add to my board");
-    add.onclick = () => {
-      const bd = board();
-      const cur = pair(bd);
-      const blank = cur && cur.cards.slice(0, bd.mode).every(c => c.type === "empty");
-      const np = newPair(ic(a[0], a[1]), ic(b[0], b[1]));
-      if (blank && bd.current < bd.pairs.length) bd.pairs[bd.current] = np; else bd.pairs.push(np);
-      bd.current = bd.pairs.indexOf(np);
-      saveBoard(bd); renderStage(); renderPairNav(); renderQueue();
-      $("#tool").scrollIntoView({ behavior: "smooth", block: "center" });
-      track("example-add");
-    };
-    card.appendChild(add);
-  });
+const PAIR_LINKS = {
+  "shoes-park":        () => [ic("👟", "Shoes on"), ic("🌳", "Park"), ic("🏠", "Home")],
+  "teeth-story":       () => [ic("🪥", "Brush teeth"), ic("📚", "Story"), ic("🛏️", "Bed")],
+  "dressed-breakfast": () => [ic("👕", "Get dressed"), ic("🥣", "Breakfast"), ic("👟", "Shoes on")],
+  "homework-tablet":   () => [ic("📝", "Homework"), ic("📱", "Tablet"), ic("🍽️", "Dinner")],
+  "hands-snack":       () => [ic("💧", "Wash hands"), ic("🍎", "Snack"), ic("🧸", "Play")],
+  "toys-ball":         () => [ic("🧸", "Toys away"), ic("⚽", "Ball"), ic("🍎", "Snack")],
+};
+function openPairLink(id) {
+  if (!Object.prototype.hasOwnProperty.call(PAIR_LINKS, id)) return;
+  const b = board(), cards = PAIR_LINKS[id]();
+  const sig = (list, n) => JSON.stringify(list.slice(0, n).map(c => [c.type, c.icon, c.label]));
+  const fresh = p => p && p.step === 0 && Date.now() - (p.example || 0) < 10 * 60e3     // an example opened minutes ago and not changed
+    && Object.values(PAIR_LINKS).some(make => sig(make(), 3) === sig(p.cards, 3));
+  const have = b.pairs.findIndex(p => sig(p.cards, 2) === sig(cards, 2));
+  // Only the untouched one-pair starter board gives up its pair. The ready-made boards (Morning, …) are "seed" boards too: keep them.
+  const starter = b.seed && b.name === "My board" && b.pairs.length === 1 && b.seedSig === cardsSig(b);
+  const add = Object.assign(newPair(...cards), { example: Date.now() });
+  if (have >= 0) { b.current = have; b.pairs[have].step = 0; }                          // already on the board: show it
+  else if (starter) { b.pairs = [add]; b.current = 0; }
+  else if (fresh(b.pairs[b.current])) b.pairs[b.current] = add;                         // trying several examples does not pile them up
+  else { b.pairs.push(add); b.current = b.pairs.length - 1; }                           // never replace the visitor's own pairs
+  saveBoard(b);
+  track("pair-link", { position: id });
+}
+function readLinkHash() {
+  const parts = location.hash.slice(1).split("&");
+  const value = key => { const p = parts.find(x => x.startsWith(key + "=")); return p ? p.slice(key.length + 1) : ""; };
+  const mode3 = value("mode") === "3", words = value("words"), id = value("pair");
+  if (!mode3 && !id && words !== "now" && words !== "first") return;
+  if (words === "now" && !S.settings.nowNext) {
+    S.settings.nowNext = true; S.settings.nowNextBy = "link"; saveSettings(); track("words-change", { target: "now", position: "link" });
+  } else if (words === "first" && S.settings.nowNext && S.settings.nowNextBy === "link") {   // a choice made in the menu stays
+    S.settings.nowNext = false; saveSettings(); track("words-change", { target: "first", position: "link" });
+  }
+  if (id) openPairLink(id);
+  if (mode3) {
+    const b = board();
+    if (b.mode !== 3) { b.mode = 3; saveBoard(b); }
+    track("mode-link");
+  }
+  try { history.replaceState(null, "", location.pathname); } catch (e) {}   // a reload does not run the link again
 }
 
 /* =====================================================================
@@ -2632,6 +2666,12 @@ function wire() {
     const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { proView("scroll"); io.disconnect(); } }, { threshold: 0.5 });
     io.observe($("#pro-card"));   // the paid card, at least half of it on screen
   } catch (e) {}
+  $("#mWords").onclick = () => {
+    S.settings.nowNext = !S.settings.nowNext; S.settings.nowNextBy = "menu"; saveSettings(); renderStage(); renderPairNav();
+    $("#mWords").setAttribute("aria-checked", S.settings.nowNext);
+    $("#mModeSub").textContent = roleLabels().join(" · ");
+    track("words-change", { target: S.settings.nowNext ? "now" : "first", position: "menu" });
+  };
   $("#mBig").onclick = () => { S.settings.bigText = !S.settings.bigText; saveSettings(); renderStage(); $("#mBig").setAttribute("aria-checked", !!S.settings.bigText); };
   $("#mBoards").onclick = () => { $("#menuDlg").close(); renderBoardList(); $("#boardsDlg").showModal(); };
   $("#mPairs").onclick = () => { $("#menuDlg").close(); renderQueue(); $("#pairsDlg").showModal(); };
@@ -2709,7 +2749,6 @@ function wire() {
 (async function init() {
   syncUnlock();
   wire();
-  renderExamples();
   const ok = await DB.open();
   if (!ok) { $("#dbWarn").classList.add("show"); track("storage-blocked"); }
   try {
@@ -2726,14 +2765,7 @@ function wire() {
   if (!S.boards.some(b => b.id === S.activeId)) S.activeId = S.boards[0].id;
   const today = new Date().toDateString();
   if (S.settings.lastDay !== today) { S.settings.daysUsed = (S.settings.daysUsed || 0) + 1; S.settings.lastDay = today; saveSettings(); }
-  // #mode=3 (the link on the First-Then-Next guide): open the active board with 3 cards.
-  // Only the hash is read, never a query string; the hash is removed from the address afterwards.
-  if (location.hash === "#mode=3") {
-    const b = board();
-    if (b.mode !== 3) { b.mode = 3; saveBoard(b); }
-    try { history.replaceState(null, "", location.pathname); } catch (e) {}
-    track("mode-link");
-  }
+  readLinkHash();
   setupPWA();
   renderAll();
   // Once per page load. Rough groups only: never an exact number, a name or a word.

@@ -4,7 +4,7 @@
    - Only same-origin GET requests are handled. Everything else (for example the
      TelemetryDeck POSTs to another origin) is not touched and goes straight to the network.
    - Nothing personal is cached: boards and photos live in IndexedDB, not here. */
-const VERSION = "1.6.2";
+const VERSION = "1.7.0";
 const CACHE = "ft-v" + VERSION;
 const PAGE = "./";
 const PRECACHE = [
@@ -32,12 +32,19 @@ const PRECACHE_OPTIONAL = [
   "first-then-chart/",
   "classroom/",
   "speech-therapy/",
+  "now-and-next-board/",
   "printables/first-then-blank-a4.pdf",
   "printables/first-then-blank-letter.pdf",
   "printables/first-then-next-blank-a4.pdf",
   "printables/first-then-next-blank-letter.pdf",
   "printables/first-then-labels-a4.pdf",
-  "printables/first-then-labels-letter.pdf"
+  "printables/first-then-labels-letter.pdf",
+  "printables/now-next-blank-a4.pdf",
+  "printables/now-next-blank-letter.pdf",
+  "printables/previews/first-then-board-printable.png",
+  "printables/previews/first-then-next-board-printable.png",
+  "printables/previews/first-then-label-cards-printable.png",
+  "printables/previews/now-and-next-board-printable.png"
 ];
 const NAV_TIMEOUT_MS = 4000;
 
